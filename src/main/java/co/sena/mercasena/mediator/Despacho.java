@@ -30,7 +30,14 @@ public class Despacho {
         if (!enCamino.remove(pedidoId)) {
             throw new IllegalStateException("El pedido no está en camino: " + pedidoId);
         }
+
         repartidoresLibres++;
+
+        if (!pendientes.isEmpty()) {
+            String siguientePedido = pendientes.removeFirst();
+            asignarRepartidor(siguientePedido);
+        }
+
         mediador.notificar(this, "PEDIDO_ENTREGADO", pedidoId);
     }
 

@@ -17,10 +17,9 @@ public class CentralPedidos implements Mediador {
     public void notificar(Object emisor, String evento, String pedidoId) {
         switch (evento) {
             case "PEDIDO_CREADO" -> cocina.preparar(pedidoId);
-            case "PEDIDO_LISTO" -> cocina.preparar(pedidoId);
+            case "PEDIDO_LISTO" -> despacho.asignarRepartidor(pedidoId);
             case "PEDIDO_ENTREGADO" -> atencion.enviarEncuesta(pedidoId);
-            default -> {
-            }
+            default -> throw new IllegalArgumentException("Evento desconocido: " + evento);
         }
     }
 

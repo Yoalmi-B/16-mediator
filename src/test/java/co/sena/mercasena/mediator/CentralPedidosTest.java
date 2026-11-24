@@ -60,7 +60,7 @@ class CentralPedidosTest {
 
         despacho.entregar("P1");
 
-        assertEquals(List.of("P2", "P3"), despacho.getPendientes());
+        assertEquals(List.of("P3"), despacho.getPendientes());
         assertEquals(List.of("P2"), despacho.getEnCamino());
     }
 }
