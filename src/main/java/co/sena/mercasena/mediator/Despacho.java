@@ -32,13 +32,16 @@ public class Despacho {
         }
 
         repartidoresLibres++;
+        asignarSiguientePedido();
 
+        mediador.notificar(this, "PEDIDO_ENTREGADO", pedidoId);
+    }
+
+    private void asignarSiguientePedido() {
         if (!pendientes.isEmpty()) {
             String siguientePedido = pendientes.removeFirst();
             asignarRepartidor(siguientePedido);
         }
-
-        mediador.notificar(this, "PEDIDO_ENTREGADO", pedidoId);
     }
 
     public List<String> getEnCamino() {
